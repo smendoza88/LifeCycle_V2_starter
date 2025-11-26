@@ -7,16 +7,32 @@
   android:layout_height="match_parent"
   tools:context=".ChildActivity">
 
+  <Button
+    android:id="@+id/childActivity_next_btn"
+    android:layout_width="match_parent"
+    android:layout_height="100dp"
+    android:layout_marginLeft="16dp"
+    android:layout_marginRight="16dp"
+    android:text="@string/button1"
+    app:layout_constraintBottom_toBottomOf="parent"
+    app:layout_constraintEnd_toEndOf="parent"
+    app:layout_constraintHorizontal_bias="0.497"
+    app:layout_constraintStart_toStartOf="parent"
+    app:layout_constraintTop_toBottomOf="@+id/childActivityTextView"
+    app:layout_constraintVertical_bias="0.526" />
+
   <TextView
     android:id="@+id/childActivityTextView"
     android:layout_width="match_parent"
-    android:layout_height="match_parent"
-    android:layout_margin="16dp"
+    android:layout_height="150dp"
+    android:layout_marginTop="150dp"
+    android:layout_marginLeft="16dp"
+    android:layout_marginRight="16dp"
     android:gravity="center"
     android:textSize="24sp"
+    android:layout_centerHorizontal="true"
     app:layout_constraintBaseline_toTopOf="parent"
     app:layout_constraintStart_toStartOf="parent"
     app:layout_constraintTop_toTopOf="parent"
-    tools:text="This is a place holder."
-    />
+    tools:text="This is a place holder." />
 </androidx.constraintlayout.widget.ConstraintLayout>

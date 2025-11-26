@@ -1,18 +1,16 @@
 package com.daclink.lifecycle_v2;
 
 
-import android.view.View.OnLongClickListener;
-import androidx.annotation.NonNull;
-import androidx.annotation.Nullable;
-import androidx.appcompat.app.AppCompatActivity;
-
+import android.content.Context;
 import android.content.Intent;
 import android.os.Bundle;
 import android.util.Log;
 import android.view.View;
+import android.view.View.OnLongClickListener;
 import android.widget.Button;
 import android.widget.TextView;
-
+import androidx.annotation.NonNull;
+import androidx.appcompat.app.AppCompatActivity;
 import com.daclink.lifecycle_v2.databinding.ActivityMainBinding;
 
 public class MainActivity extends AppCompatActivity {
@@ -34,6 +32,7 @@ public class MainActivity extends AppCompatActivity {
 
     setContentView(binding.getRoot());
 
+    messageOne = getIntent().getBooleanExtra(BUTTON_STATE, true);
     // we are supplying a default value of true in the getBoolean()
     // This should only be null during the app start up.
     if (savedInstanceState != null) {
@@ -62,6 +61,12 @@ public class MainActivity extends AppCompatActivity {
       }
     });
 
+  }
+
+  public static Intent MainActivityIntentFactory(Context context, boolean extraValue) {
+    Intent intent = new Intent(context, MainActivity.class);
+    intent.putExtra(BUTTON_STATE, extraValue);
+    return intent;
   }
 
   private void getMessage() {
